@@ -42,7 +42,12 @@ def load_plugin():
             return lambda f: f
 
         api.star.Star = Star
-        api.event.filter = NS(on_llm_request=hook, on_decorating_result=hook, after_message_sent=hook)
+        api.event.filter = NS(
+            on_llm_request=hook,
+            on_decorating_result=hook,
+            after_message_sent=hook,
+            on_agent_done=hook,
+        )
         comp = api.message_components
         for name in ("Plain", "Record", "Reply", "At", "AtAll"):
             setattr(comp, name, type(name, (NS,), {}))
